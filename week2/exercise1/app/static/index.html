@@ -2,13 +2,42 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>EASY-CHATGPT</title>
+  <title>EASY-ASSISTANT</title>
   <link rel="stylesheet" href="style.css">
   <script src="marked.min.js"></script>
 </head>
 <body>
+  <nav class="sidebar">
+    <h2>Assistants</h2>
+    <ul id="assistants"></ul>
+
+    <details id="new-box">
+      <summary>+ New assistant</summary>
+      <form id="new-form">
+        <label>Name <input name="name" required></label>
+        <label>System prompt
+          <textarea name="system_prompt" rows="3" required>You are a helpful assistant. Be short and clear.</textarea>
+        </label>
+        <label>Prompt template
+          <textarea name="template" rows="9" required>Use only the information in the context below to answer the question.
+If the answer is not in the context, say that you do not know.
+
+Context:
+----
+{context}
+----
+
+Question: {user_input}</textarea>
+        </label>
+        <label>Document (.txt) <input type="file" name="file" accept=".txt,text/plain" required></label>
+        <button type="submit">Create</button>
+        <p id="new-error" class="form-error"></p>
+      </form>
+    </details>
+  </nav>
+
   <main class="chat">
-    <header>EASY-CHATGPT <label><input type="checkbox" id="stream" checked> streaming</label></header>
+    <header><span id="title">Plain chat</span> <label><input type="checkbox" id="stream" checked> streaming</label></header>
     <div id="messages"></div>
     <form id="form">
       <label class="attach" title="Attach an image">📎<input type="file" id="image" accept="image/*" hidden></label>
@@ -22,7 +51,9 @@
     <p id="stats">No messages yet.</p>
     <h3>Tokens per turn</h3>
     <ol id="tokens"></ol>
-    <h3>Last request sent to the model</h3>
+    <h3>Filled-in prompt (last question)</h3>
+    <pre id="filled">-</pre>
+    <h3>Full request sent to the model</h3>
     <pre id="request">{}</pre>
   </aside>
 
