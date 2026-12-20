@@ -1,6 +1,6 @@
 # Week 1 · Exercises 1–4
 
-**Arshan H. Zadeh** · no partner · Repo: [github.com/N0Arxan/upc-ai-agents-rag-week1](https://github.com/N0Arxan/upc-ai-agents-rag-week1)<br>
+**Arshan H. Zadeh** · Repo: [github.com/N0Arxan/upc-ai-agents-rag-week1](https://github.com/N0Arxan/upc-ai-agents-rag-week1)<br>
 Machine: Apple M4, 24 GB. Exercises 3–4 use **llama.cpp** instead of Ollama: it is the engine inside Ollama, without the extra layer (faster, more control, same OpenAI API).<br>
 **Full report with all outputs and screenshots:** [`week1/report.md`](https://github.com/N0Arxan/upc-ai-agents-rag-week1/blob/main/week1/report.md)
 

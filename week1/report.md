@@ -1,7 +1,6 @@
 # Week 1 · Exercises 1–4
 
 - **Name:** Arshan H. Zadeh
-- **Partner:** none (I worked alone)
 - **Repository:** https://github.com/N0Arxan/upc-ai-agents-rag-week1
 
 **Machine:** MacBook with Apple M4, 24 GB unified memory, macOS 27.2. No GPU card, no paid API.
