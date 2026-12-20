@@ -1,0 +1,16 @@
+# AI Agents & RAG — Week 1 (Exercises 1–4)
+
+My solutions for the Week 1 exercises of the course *Transformers, LLMs, RAG and Agents: From Theory to Production* (UPC).
+
+| Folder | Exercise |
+|---|---|
+| `week1/exercise1/` | Tokenize, locally |
+| `week1/exercise2/` | Base vs. aligned (GPT-2 vs Qwen3-1.7B) |
+| `week1/exercise3/` | Run a model on my own machine (llama.cpp) |
+| `week1/exercise4/` | Call the LLM from code |
+| `docs/` | The assignment PDF |
+
+Starter code comes from the professor's repo: https://github.com/granludo/ludo-engsoft (week-01).
+
+## License
+Course material and starter code © 2026 Marc Alier i Forment (UPC), licensed under CC BY-NC-SA 4.0 (see `LICENSE`). My changes are shared under the same license.
