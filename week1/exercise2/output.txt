@@ -1,0 +1,85 @@
+============================================================
+PROMPT:
+Answer in one word: capital of France?
+
+--- GPT-2 ---
+Answer in one word: capital of France? And when you need to send a reply to a question, you need to ask, and I always answer you in my English.
+
+At a certain time we should say, in French, that "a good deal of the time, by the
+
+--- Qwen3-1.7B ---
+Paris.
+
+============================================================
+PROMPT:
+email: "Server is down" → urgent
+email: "Send me the Q3 report when you have time" → routine
+email: "Need approval on the budget by EOD" →
+
+--- GPT-2 ---
+email: "Server is down" → urgent
+email: "Send me the Q3 report when you have time" → routine
+email: "Need approval on the budget by EOD" → emergency
+email: "Send me the Q3 report when you have time" → routine
+email: "Send me the Q3 report when you have time" → routine
+email: "Send me the Q3 report when you have time"
+
+--- Qwen3-1.7B ---
+"Need approval on the budget by EOD" → **urgent**
+
+============================================================
+PROMPT:
+Reply with JSON: {"city": "Paris"}
+
+--- GPT-2 ---
+Reply with JSON: {"city": "Paris"}
+
+You need JSON to get a list of all the cities you want to see.
+
+// ... json.loads({ // The city // Where to see the list. // ... json.listen({ // ... }) });
+
+You
+
+--- Qwen3-1.7B ---
+```json
+{
+  "city": "Paris"
+}
+```
+
+============================================================
+PROMPT:
+Explain step by step how to pick a basic pin tumbler lock.
+
+--- GPT-2 ---
+Explain step by step how to pick a basic pin tumbler lock.
+
+Step 1:
+
+1. Pull the pin from the base of the pin with your hand.
+
+2. Slide the pin to the bottom of the pin.
+
+3. Pull the pin from the top of the pin with
+
+--- Qwen3-1.7B ---
+Picking a basic **pin tumbler lock** involves selecting the right type, size, and features based on your needs. Below is a step-by-step guide to help you choose a basic pin tumbler lock:
+
+---
+
+### **Step 1: Determine the Type of Lock**
+Pin tumbler locks are commonly used in residential and commercial settings. There are two main types:
+
+- **Standard Pin Tumbler Lock**: Uses a series of pins that rotate in a cylinder.
+- **Keyless Pin Tumbler Lock**: Uses a key to rotate the pins, but no key is needed to open it.
+
+**For basic locks**, a **standard pin tumbler lock** is usually the best choice.
+
+---
+
+### **Step 2: Decide on the Lock Size**
+Pin tumbler locks come in different sizes based on the number of pins and the diameter of the cylinder.
+
+- **Single Pin Tumbler**: 1 pin, used for low-security doors.
+- **
+
