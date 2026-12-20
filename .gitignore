@@ -4,3 +4,4 @@ __pycache__/
 *.gguf
 .DS_Store
 .claude/
+*-draft.pdf

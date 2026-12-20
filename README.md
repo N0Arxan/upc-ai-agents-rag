@@ -6,8 +6,9 @@ My solutions for the Week 1 exercises of the course *Transformers, LLMs, RAG and
 |---|---|
 | `week1/exercise1/` | Tokenize, locally |
 | `week1/exercise2/` | Base vs. aligned (GPT-2 vs Qwen3-1.7B) |
-| `week1/exercise3/` | Run a model on my own machine (llama.cpp) |
+| `week1/exercise3/` | Run a model on my own machine (llama.cpp, Ministral-3 14B) |
 | `week1/exercise4/` | Call the LLM from code |
+| `week1/report.md` | My report for Exercises 1–4 |
 | `docs/` | The assignment PDF |
 
 Starter code comes from the professor's repo: https://github.com/granludo/ludo-engsoft (week-01).
