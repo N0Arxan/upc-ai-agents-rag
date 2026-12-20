@@ -65,9 +65,20 @@ async function send(text) {
     addBubble("user", text);
   }
   const bubble = addBubble("assistant", "_thinking..._");
+  try {
+    await getReply(bubble);
+  } catch (err) {
+    // drop the failed question, so it is not sent again without an answer
+    messages.pop();
+    bubble.classList.add("error");
+    bubble.textContent = "⚠️ " + err.message;
+  }
+}
 
+async function getReply(bubble) {
   if (!document.getElementById("stream").checked) {
     const data = await (await post("/api/chat")).json();
+    if (data.error) throw new Error(data.error);
     bubble.innerHTML = marked.parse(data.reply);
     messages.push({ role: "assistant", content: data.reply });
     showContext(data.request, data.usage);
@@ -87,6 +98,7 @@ async function send(text) {
     buffer = events.pop();
     for (const ev of events) {
       const data = JSON.parse(ev.replace(/^data: /, ""));
+      if (data.error) throw new Error(data.error);
       if (data.delta) {
         reply += data.delta;
         bubble.innerHTML = marked.parse(reply);

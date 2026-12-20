@@ -9,6 +9,7 @@ header label { font-weight: normal; font-size: 14px; }
 .msg.user { margin-left: auto; background: #2563eb; color: white; white-space: pre-wrap; }
 .msg.assistant { background: white; border: 1px solid #e5e7eb; }
 .msg.assistant pre { background: #111827; color: #e5e7eb; padding: 10px; border-radius: 8px; overflow-x: auto; }
+.msg.error { background: #fef2f2; border-color: #fca5a5; color: #991b1b; }
 .msg img { max-width: 240px; border-radius: 8px; display: block; margin-top: 6px; }
 
 form { display: flex; gap: 8px; padding: 12px; background: white; border-top: 1px solid #e5e7eb; }

@@ -3,7 +3,7 @@ import os
 
 from dotenv import load_dotenv
 from fastapi import FastAPI
-from fastapi.responses import StreamingResponse
+from fastapi.responses import JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from openai import OpenAI
 from pydantic import BaseModel
@@ -26,7 +26,10 @@ class ChatRequest(BaseModel):
 @app.post("/api/chat")
 def chat(req: ChatRequest):
     request = {"model": MODEL, "messages": req.messages}
-    resp = client.chat.completions.create(**request)
+    try:
+        resp = client.chat.completions.create(**request)
+    except Exception as e:
+        return JSONResponse({"error": f"Model error: {e}"}, status_code=502)
     return {
         "reply": resp.choices[0].message.content,
         "request": request,
@@ -42,11 +45,16 @@ def chat_stream(req: ChatRequest):
 
     def events():
         usage = None
-        for chunk in client.chat.completions.create(**request):
-            if chunk.usage:
-                usage = chunk.usage.model_dump()
-            if chunk.choices and chunk.choices[0].delta.content:
-                yield f"data: {json.dumps({'delta': chunk.choices[0].delta.content})}\n\n"
+        try:
+            for chunk in client.chat.completions.create(**request):
+                if chunk.usage:
+                    usage = chunk.usage.model_dump()
+                if chunk.choices and chunk.choices[0].delta.content:
+                    yield f"data: {json.dumps({'delta': chunk.choices[0].delta.content})}\n\n"
+        except Exception as e:
+            # the model can die in the middle of a stream, so tell the page instead of just stopping
+            yield f"data: {json.dumps({'error': f'Model error: {e}'})}\n\n"
+            return
         yield f"data: {json.dumps({'done': True, 'request': request, 'usage': usage})}\n\n"
 
     return StreamingResponse(events(), media_type="text/event-stream")
