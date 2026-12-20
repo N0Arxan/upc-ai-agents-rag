@@ -24,21 +24,51 @@ function showContext(request, usage) {
   }
 }
 
+function post(url) {
+  return fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ messages }),
+  });
+}
+
 async function send(text) {
   messages.push({ role: "user", content: text });
   addBubble("user", text);
   const bubble = addBubble("assistant", "_thinking..._");
 
-  const res = await fetch("/api/chat", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ messages }),
-  });
-  const data = await res.json();
+  if (!document.getElementById("stream").checked) {
+    const data = await (await post("/api/chat")).json();
+    bubble.innerHTML = marked.parse(data.reply);
+    messages.push({ role: "assistant", content: data.reply });
+    showContext(data.request, data.usage);
+    return;
+  }
 
-  bubble.innerHTML = marked.parse(data.reply);
-  messages.push({ role: "assistant", content: data.reply });
-  showContext(data.request, data.usage);
+  const reader = (await post("/api/chat/stream")).body.getReader();
+  const decoder = new TextDecoder();
+  let reply = "";
+  let buffer = "";
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    buffer += decoder.decode(value, { stream: true });
+    // SSE events end with a blank line; keep any half event for the next read
+    const events = buffer.split("\n\n");
+    buffer = events.pop();
+    for (const ev of events) {
+      const data = JSON.parse(ev.replace(/^data: /, ""));
+      if (data.delta) {
+        reply += data.delta;
+        bubble.innerHTML = marked.parse(reply);
+        box.scrollTop = box.scrollHeight;
+      }
+      if (data.done) {
+        messages.push({ role: "assistant", content: reply });
+        showContext(data.request, data.usage);
+      }
+    }
+  }
 }
 
 form.addEventListener("submit", (e) => {
