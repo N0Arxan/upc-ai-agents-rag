@@ -1,6 +1,6 @@
 # Week 1 – Exercise 5: EASY-CHATGPT
 
-**Arshan H. Zadeh** · GitHub: [github.com/N0Arxan/upc-ai-agents-rag-week1](https://github.com/N0Arxan/upc-ai-agents-rag-week1) · Code: [week1/exercise5](https://github.com/N0Arxan/upc-ai-agents-rag-week1/tree/main/week1/exercise5) (the README says how to run it)
+**Arshan H. Zadeh** · GitHub: [github.com/N0Arxan/upc-ai-agents-rag](https://github.com/N0Arxan/upc-ai-agents-rag) · Code: [week1/exercise5](https://github.com/N0Arxan/upc-ai-agents-rag/tree/main/week1/exercise5) (the README says how to run it)
 
 ![EASY-CHATGPT with the context view](screenshots/ex5-chat-context.png)
 

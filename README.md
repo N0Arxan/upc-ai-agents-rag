@@ -1,4 +1,4 @@
-# AI Agents & RAG — Week 1 (Exercises 1–4)
+# AI Agents & RAG — course work
 
 My solutions for the Week 1 exercises of the course *Transformers, LLMs, RAG and Agents: From Theory to Production* (UPC).
 
