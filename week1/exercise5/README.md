@@ -16,6 +16,12 @@ A small chatbot server. The browser talks to a FastAPI backend, and the backend 
    ```
 3. Open http://localhost:6661
 
+## Versions
+
+1. **Baseline** – `/api/chat` waits for the whole answer (untick *streaming* in the page).
+2. **Streaming** – `/api/chat/stream` relays the model's stream to the browser with server-sent events.
+3. **Vision** – click 📎 to attach an image. It is sent with the question, so you need a vision model (Ministral-3 14B is one).
+
 ## Files
 
 - `app/main.py` – FastAPI backend (the proxy to the model)

@@ -3,19 +3,28 @@ const messages = [{ role: "system", content: "You are a helpful assistant." }];
 const box = document.getElementById("messages");
 const form = document.getElementById("form");
 const input = document.getElementById("input");
+const imageInput = document.getElementById("image");
 
-function addBubble(role, text) {
+function addBubble(role, text, image) {
   const div = document.createElement("div");
   div.className = "msg " + role;
   if (role === "assistant") div.innerHTML = marked.parse(text);
   else div.textContent = text;
+  if (image) {
+    const img = document.createElement("img");
+    img.src = image;
+    div.appendChild(img);
+  }
   box.appendChild(div);
   box.scrollTop = box.scrollHeight;
   return div;
 }
 
 function showContext(request, usage) {
-  document.getElementById("request").textContent = JSON.stringify(request, null, 2);
+  // base64 images are huge, so only show the start of them
+  const short = JSON.stringify(request, (k, v) =>
+    k === "url" && v.startsWith("data:") ? v.slice(0, 40) + `... (${v.length} chars)` : v, 2);
+  document.getElementById("request").textContent = short;
   document.getElementById("stats").textContent = `${messages.length} messages in the context`;
   if (usage) {
     const li = document.createElement("li");
@@ -32,9 +41,29 @@ function post(url) {
   });
 }
 
+function readImage(file) {
+  return new Promise((resolve) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.readAsDataURL(file);
+  });
+}
+
 async function send(text) {
-  messages.push({ role: "user", content: text });
-  addBubble("user", text);
+  const file = imageInput.files[0];
+  if (file) {
+    const image = await readImage(file);
+    messages.push({ role: "user", content: [
+      { type: "text", text },
+      { type: "image_url", image_url: { url: image } },
+    ] });
+    addBubble("user", text, image);
+    imageInput.value = "";
+    imageInput.parentElement.classList.remove("has-file");
+  } else {
+    messages.push({ role: "user", content: text });
+    addBubble("user", text);
+  }
   const bubble = addBubble("assistant", "_thinking..._");
 
   if (!document.getElementById("stream").checked) {
@@ -77,6 +106,10 @@ form.addEventListener("submit", (e) => {
   if (!text) return;
   input.value = "";
   send(text);
+});
+
+imageInput.addEventListener("change", () => {
+  imageInput.parentElement.classList.toggle("has-file", imageInput.files.length > 0);
 });
 
 input.addEventListener("keydown", (e) => {

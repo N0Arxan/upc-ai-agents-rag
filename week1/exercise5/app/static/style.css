@@ -19,4 +19,6 @@ button { padding: 0 18px; border: 0; border-radius: 8px; background: #2563eb; co
 .context h2 { margin-top: 0; font-size: 16px; }
 .context h3 { font-size: 13px; color: #9ca3af; margin-bottom: 4px; }
 .context pre { white-space: pre-wrap; word-break: break-word; background: #1f2937; padding: 10px; border-radius: 8px; font-size: 12px; }
+.attach { display: flex; align-items: center; font-size: 22px; cursor: pointer; }
+.attach.has-file { background: #dbeafe; border-radius: 8px; padding: 0 6px; }
 #tokens { padding-left: 20px; margin: 0; }
