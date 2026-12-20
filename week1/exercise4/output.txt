@@ -1,7 +1,7 @@
 $ python call.py
-Hello! How can I assist you today?
+Hello there—how can I help?
 ---
-usage        : CompletionUsage(completion_tokens=10, prompt_tokens=17, total_tokens=27, completion_tokens_details=None, prompt_tokens_details=PromptTokensDetails(audio_tokens=None, cache_write_tokens=None, cached_tokens=16, image_tokens=None, text_tokens=None))
+usage        : CompletionUsage(completion_tokens=9, prompt_tokens=17, total_tokens=26, completion_tokens_details=None, prompt_tokens_details=PromptTokensDetails(audio_tokens=None, cache_write_tokens=None, cached_tokens=16, image_tokens=None, text_tokens=None))
 finish_reason: stop
 
 $ bash call.sh

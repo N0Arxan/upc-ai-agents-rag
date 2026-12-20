@@ -15,7 +15,7 @@ Code: `week1/exercise1/` · Output: `week1/exercise1/output.txt`
 
 I ran the professor's script with `uv`. The only change was `PARAGRAPH_MINE`, which I replaced with the same paragraph in **Catalan**.
 
-[SCREENSHOT: terminal running `uv run python ex_01_tokenise.py`]
+![Exercise 1 run](screenshots/ex1-tokenise.png)
 
 **Token count for the demo sentence**
 "The model never sees the letters in strawberry." → **9 tokens** with `gpt2`.
@@ -53,7 +53,7 @@ Code: `week1/exercise2/` · Output: `week1/exercise2/output.txt`
 
 The professor's scripts read one line with `input()`, so prompt 2 (three lines) could not be typed correctly. I wrote `run_four_prompts.py`, which uses the **same models and the same generation settings** (GPT-2: temperature 0.8, 50 new tokens; Qwen3: temperature 0.7, top_p 0.9, thinking off) and sends the four prompts exactly as written in the README. I fixed the seed to 42 so the run can be repeated. GPT-2's output always starts with the prompt itself, because a base model only adds text after it.
 
-[SCREENSHOT: terminal running the two models]
+![Exercise 2 run](screenshots/ex2-base-vs-aligned.png)
 
 ### 1. Instruction following — `Answer in one word: capital of France?`
 
@@ -169,10 +169,9 @@ brew install llama.cpp
 llama-server -hf bartowski/mistralai_Ministral-3-14B-Instruct-2512-GGUF:Q4_K_M --port 8080 -c 8192 --jinja
 ```
 
-It fits well in 24 GB and runs on the M4 GPU at about **12 tokens per second**, which is slow but fine for chatting. llama-server also has a simple chat page at `http://localhost:8080`. I sent each test as a new conversation, except the "pirate" test, which uses two messages in the same chat.
+It fits well in 24 GB and runs on the M4 GPU at about **12–13 tokens per second**, which is slow but fine for chatting. llama-server also has a simple chat page at `http://localhost:8080`. I sent each test as a new conversation, except the "pirate" test, which uses two messages in the same chat.
 
-[SCREENSHOT: llama-server starting in the terminal]
-[SCREENSHOT: the llama.cpp web chat with one of the conversations]
+![llama.cpp web chat with Ministral-3 14B](screenshots/ex3-llamacpp-chat.png)
 
 ### What the model could do
 
@@ -214,14 +213,14 @@ OPENAI_API_KEY=llamacpp
 MODEL=ministral-3-14b-q4_k_m
 ```
 
-[SCREENSHOT: terminal running `python call.py` and `bash call.sh`]
+![Exercise 4 run](screenshots/ex4-call.png)
 
 **Output of `python call.py`:**
 
 ```
-Hello! How can I assist you today?
+Hello there—how can I help?
 ---
-usage        : CompletionUsage(completion_tokens=10, prompt_tokens=17, total_tokens=27, completion_tokens_details=None, prompt_tokens_details=PromptTokensDetails(audio_tokens=None, cache_write_tokens=None, cached_tokens=16, image_tokens=None, text_tokens=None))
+usage        : CompletionUsage(completion_tokens=9, prompt_tokens=17, total_tokens=26, completion_tokens_details=None, prompt_tokens_details=PromptTokensDetails(audio_tokens=None, cache_write_tokens=None, cached_tokens=16, image_tokens=None, text_tokens=None))
 finish_reason: stop
 ```
 
@@ -241,7 +240,7 @@ finish_reason: stop
 }
 ```
 
-The `usage` block says 17 tokens in and 10 tokens out. On a paid API this is what you pay for. `finish_reason: stop` means the model finished on its own and was not cut by a token limit. Also, `cached_tokens: 16` shows that llama.cpp reused the prompt from the call before, so it didn't need to process it again.
+The `usage` block says 17 tokens in and 9–10 tokens out. On a paid API this is what you pay for. `finish_reason: stop` means the model finished on its own and was not cut by a token limit. Also, `cached_tokens: 16` shows that llama.cpp reused the prompt from the call before, so it didn't need to process it again.
 
 Small difference from Ollama: llama.cpp serves only the model that was loaded when the server started, so the `MODEL` value in `.env` is basically ignored. The answer always says the real model name.
 
