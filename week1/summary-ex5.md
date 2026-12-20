@@ -18,5 +18,3 @@
 - I asked for a fix: now the backend catches the error (also in the middle of a stream) and the page shows it in red and drops the failed question.
 
 <div class="row"><img src="screenshots/ex5-bug-stuck.png"><img src="screenshots/ex5-bug-fixed.png"></div>
-
-**Next:** I want it to answer questions about **my own documents**, not only what the model learned in training.
