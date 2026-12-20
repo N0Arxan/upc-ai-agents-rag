@@ -1,6 +1,6 @@
 # AI Agents & RAG — course work
 
-My solutions for the Week 1 exercises of the course *Transformers, LLMs, RAG and Agents: From Theory to Production* (UPC).
+My solutions for the exercises of the course *Transformers, LLMs, RAG and Agents: From Theory to Production* (UPC).
 
 | Folder | Exercise |
 |---|---|
