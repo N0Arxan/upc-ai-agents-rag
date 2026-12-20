@@ -49,6 +49,7 @@ async def create_assistant(
     template: str = Form(...),
     file: UploadFile = File(...),
 ):
+    template = template.replace("\r\n", "\n")  # browsers send textarea line breaks as \r\n
     if "{context}" not in template or "{user_input}" not in template:
         raise HTTPException(400, "The template needs both {context} and {user_input}.")
     try:
