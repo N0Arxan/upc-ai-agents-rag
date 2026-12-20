@@ -12,7 +12,7 @@ header label { font-weight: normal; font-size: 14px; }
 .msg.error { background: #fef2f2; border-color: #fca5a5; color: #991b1b; }
 .msg img { max-width: 240px; border-radius: 8px; display: block; margin-top: 6px; }
 
-form { display: flex; gap: 8px; padding: 12px; background: white; border-top: 1px solid #e5e7eb; }
+#form { display: flex; gap: 8px; padding: 12px; background: white; border-top: 1px solid #e5e7eb; }
 textarea { flex: 1; padding: 10px; border: 1px solid #d1d5db; border-radius: 8px; font: inherit; resize: none; }
 button { padding: 0 18px; border: 0; border-radius: 8px; background: #2563eb; color: white; font-weight: bold; cursor: pointer; }
 
@@ -33,7 +33,7 @@ button { padding: 0 18px; border: 0; border-radius: 8px; background: #2563eb; co
 #assistants li button { position: absolute; top: 6px; right: 6px; padding: 0 6px; background: none; color: #9ca3af; font-size: 16px; }
 #new-box summary { cursor: pointer; font-weight: bold; color: #2563eb; margin-bottom: 8px; }
 #new-form label { display: block; margin-bottom: 8px; font-weight: bold; }
-#new-form input, #new-form textarea { display: block; width: 100%; margin-top: 3px; font: 12px/1.4 inherit; font-weight: normal; }
+#new-form input, #new-form textarea { display: block; width: 100%; margin-top: 3px; padding: 6px; font-size: 13px; font-weight: normal; border: 1px solid #d1d5db; border-radius: 6px; }
 #new-form textarea { font-family: Menlo, monospace; font-size: 11px; resize: vertical; }
 #new-form button { padding: 8px 14px; }
 .form-error { color: #b91c1c; }
