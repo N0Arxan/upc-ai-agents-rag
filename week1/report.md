@@ -1,11 +1,18 @@
 # Week 1 · Exercises 1–4
 
-- **Name:** [YOUR FULL NAME AS ON ARTEMIS]
-- **Partner:** [PARTNER FULL NAME, or "none"]
+- **Name:** Arshan H. Zadeh
+- **Partner:** none (I worked alone)
 - **Repository:** https://github.com/N0Arxan/upc-ai-agents-rag-week1
 
 **Machine:** MacBook with Apple M4, 24 GB unified memory, macOS 27.2. No GPU card, no paid API.
-For Exercises 3 and 4 I used **llama.cpp** (`llama-server`, version 1.2.0) instead of Ollama. It is the engine that Ollama uses inside, and it gives the same OpenAI-compatible API, so the exercise works the same way.
+For Exercises 3 and 4 I used **llama.cpp** (`llama-server`, version 1.2.0) instead of Ollama.
+
+**Why llama.cpp and not Ollama?** Ollama is built on top of llama.cpp, so it is the same engine with one more layer on top. I chose to use the engine directly because:
+
+- **Speed:** there is no extra layer, and new speed improvements (for example for Apple Silicon / Metal) arrive in llama.cpp first. On my M4 the 14B model ran at about 12–13 tokens per second.
+- **Control:** I can choose the exact model file and quantization (Q4_K_M), the context size and the port myself.
+- **Lighter:** no background service. I start `llama-server` when I need it and stop it after, so the memory is free again.
+- **Same API:** `llama-server` gives the same OpenAI-compatible `/v1/chat/completions` endpoint as Ollama, and it also has a small web chat. So Exercises 3 and 4 work the same way, and I only changed the address in `.env`.
 
 ---
 
